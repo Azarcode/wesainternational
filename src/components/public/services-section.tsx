@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   BookOpenCheck,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   FileText,
   GraduationCap,
@@ -46,7 +48,7 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     image: "/service (2).jpg",
     imageAlt: "Career counselor greeting a student at a consultation desk",
     accentColor: "#00B25A",
-    hoverBgClass: "hover:bg-[#0043A7] hover:border-[#0043A7]",
+    hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
     icon: Compass,
   },
   {
@@ -64,7 +66,7 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     image: "/service (4).jpg",
     imageAlt: "International university graduates celebrating with graduation caps",
     accentColor: "#FF4438",
-    hoverBgClass: "hover:bg-[#0043A7] hover:border-[#0043A7]",
+    hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
     icon: GraduationCap,
   },
   {
@@ -82,7 +84,7 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     image: "/service (3).jpg",
     imageAlt: "Passports and international boarding passes ready for visa travel",
     accentColor: "#0284C7",
-    hoverBgClass: "hover:bg-[#0043A7] hover:border-[#0043A7]",
+    hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
     icon: ShieldCheck,
   },
   {
@@ -100,7 +102,7 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     image: "/service (6).jpg",
     imageAlt: "Advisor conducting a personalized interview and counseling session",
     accentColor: "#0043A7",
-    hoverBgClass: "hover:bg-[#0043A7] hover:border-[#0043A7]",
+    hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
     icon: FileText,
   },
   {
@@ -118,7 +120,7 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     image: "/service (1).jpg",
     imageAlt: "Student traveler with backpack and laptop at an international terminal",
     accentColor: "#F59E0B",
-    hoverBgClass: "hover:bg-[#0043A7] hover:border-[#0043A7]",
+    hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
     icon: BookOpenCheck,
   },
   {
@@ -136,7 +138,7 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     image: "/post.jpg",
     imageAlt: "International arrivals walking together inside a modern airport terminal",
     accentColor: "#7C3AED",
-    hoverBgClass: "hover:bg-[#0043A7] hover:border-[#0043A7]",
+    hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
     icon: PlaneLanding,
   },
 ] as const;
@@ -148,6 +150,7 @@ export function ServicesSection() {
   const [autoIndex, setAutoIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isPanelPaused, setIsPanelPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const activeIndex = hoveredIndex !== null ? hoveredIndex : autoIndex;
   const activeService = SERVICES_LIST[activeIndex];
@@ -162,6 +165,18 @@ export function ServicesSection() {
     return () => clearInterval(timer);
   }, [hoveredIndex, isPanelPaused, prefersReducedMotion]);
 
+  function handlePrev() {
+    setHoveredIndex(null);
+    setAutoIndex(
+      (prev) => (prev - 1 + SERVICES_LIST.length) % SERVICES_LIST.length
+    );
+  }
+
+  function handleNext() {
+    setHoveredIndex(null);
+    setAutoIndex((prev) => (prev + 1) % SERVICES_LIST.length);
+  }
+
   return (
     <section
       id="services"
@@ -169,7 +184,7 @@ export function ServicesSection() {
     >
       <div className="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-6">
         <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-7">
-          {/* Left Column (8 cols): 2x3 Service Cards Grid matching Reference Structure */}
+          {/* Left Column (8 cols): Mobile Horizontal Scroll + Desktop 2x3 Service Cards Grid */}
           <div className="flex flex-col lg:col-span-7 xl:col-span-8">
             <Reveal>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0043A7]">
@@ -184,7 +199,7 @@ export function ServicesSection() {
               </div>
             </Reveal>
 
-            <div className="mt-7 grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:mt-7 sm:grid sm:flex-1 sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0">
               {SERVICES_LIST.map((service, idx) => {
                 const Icon = service.icon;
                 const isSelected = activeIndex === idx;
@@ -194,26 +209,33 @@ export function ServicesSection() {
                   <button
                     key={service.id}
                     type="button"
-                    onMouseEnter={() => setHoveredIndex(idx)}
-                    onMouseLeave={() => setHoveredIndex(null)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setHoveredIndex(idx);
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === "mouse") setHoveredIndex(null);
+                    }}
                     onFocus={() => setHoveredIndex(idx)}
                     onBlur={() => setHoveredIndex(null)}
-                    onClick={() => setAutoIndex(idx)}
+                    onClick={() => {
+                      setHoveredIndex(null);
+                      setAutoIndex(idx);
+                    }}
                     style={{
                       borderRightColor:
                         isHovered ? "#002B70" : service.accentColor,
                     }}
                     className={cn(
-                      "group relative flex w-full items-center gap-4 rounded-2xl border border-[#E2E8F0] border-r-4 p-4 text-left transition-all duration-300 cursor-pointer",
+                      "group relative flex w-[82vw] max-w-[320px] shrink-0 snap-center items-center gap-4 rounded-2xl border border-[#E2E8F0] border-r-4 p-4 text-left transition-all duration-300 cursor-pointer sm:w-full sm:max-w-none",
                       isHovered
-                        ? "bg-[#0043A7] text-white shadow-lg -translate-y-0.5"
+                        ? "bg-[#0043A7] text-white shadow-lg sm:-translate-y-0.5"
                         : isSelected
                           ? "bg-[#EEF4FF] text-[#0B1E4A] shadow-sm"
-                          : "bg-[#F8FAFC] text-[#0B1E4A] hover:bg-[#0043A7] hover:text-white",
+                          : "bg-[#F8FAFC] text-[#0B1E4A]",
                       service.hoverBgClass
                     )}
                   >
-                    {/* Left Thumbnail from public/service (X).jpg */}
+                    {/* Left Thumbnail from public/service (X).jpg / post.jpg */}
                     <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded-xl border border-white/60 bg-slate-200 shadow-xs sm:h-20 sm:w-20">
                       <Image
                         src={service.image}
@@ -259,26 +281,70 @@ export function ServicesSection() {
             </div>
           </div>
 
-          {/* Right Column (4/5 cols): Hover-Synced / Auto-Horizontal Animated Spotlight Panel */}
+          {/* Right Column (4/5 cols): Interactive / Auto-Horizontal Animated Service Details */}
           <div
             className="flex flex-col lg:col-span-5 xl:col-span-4"
-            onMouseEnter={() => setIsPanelPaused(true)}
-            onMouseLeave={() => setIsPanelPaused(false)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setIsPanelPaused(true);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === "mouse") setIsPanelPaused(false);
+            }}
           >
-            <Reveal delay={0.05}>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0043A7]">
-                {hoveredIndex !== null ? "Selected Service" : "Auto Spotlight"}
-              </p>
-              <h3 className="mt-1.5 text-2xl font-bold uppercase tracking-tight text-[#0B1E4A] sm:text-3xl">
-                Service Details
-              </h3>
-              <div className="mt-2.5 flex items-center gap-2" aria-hidden="true">
-                <span className="h-[2.5px] w-9 rounded-full bg-[#0043A7]" />
-                <span className="h-[2.5px] w-16 rounded-full bg-[#CBD5E1]" />
+            <Reveal delay={0.05} className="flex items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0043A7]">
+                  Service Overview
+                </p>
+                <h3 className="mt-1.5 text-2xl font-bold uppercase tracking-tight text-[#0B1E4A] sm:text-3xl">
+                  Service Details
+                </h3>
+                <div
+                  className="mt-2.5 flex items-center gap-2"
+                  aria-hidden="true"
+                >
+                  <span className="h-[2.5px] w-9 rounded-full bg-[#0043A7]" />
+                  <span className="h-[2.5px] w-16 rounded-full bg-[#CBD5E1]" />
+                </div>
+              </div>
+
+              {/* Manual Prev/Next Stepper Buttons */}
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous service"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE5F2] bg-white text-[#0B1E4A] shadow-2xs transition-colors hover:border-[#0043A7] hover:bg-[#0043A7] hover:text-white cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next service"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE5F2] bg-white text-[#0B1E4A] shadow-2xs transition-colors hover:border-[#0043A7] hover:bg-[#0043A7] hover:text-white cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
             </Reveal>
 
-            <div className="relative mt-7 flex flex-1 flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#0043A7] via-[#003585] to-[#002B70] p-5 text-white shadow-[0_18px_40px_-12px_rgba(0,43,112,0.45)] sm:p-6">
+            <div
+              className="relative mt-6 flex flex-1 flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#0043A7] via-[#003585] to-[#002B70] p-5 text-white shadow-[0_18px_40px_-12px_rgba(0,43,112,0.45)] touch-pan-y sm:mt-7 sm:p-6"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null) return;
+                const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+                const diff = touchStartX.current - endX;
+                if (Math.abs(diff) > 36) {
+                  if (diff > 0) handleNext();
+                  else handlePrev();
+                }
+                touchStartX.current = null;
+              }}
+            >
               <div className="relative flex-1 overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div

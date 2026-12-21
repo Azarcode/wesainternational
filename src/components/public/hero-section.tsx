@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-white pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
+      className="relative flex min-h-[calc(100svh-4.75rem)] items-center overflow-hidden bg-white py-12 sm:block sm:min-h-0 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
     >
       {/* Clean Geometric Shapes Framing the White Canvas */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">

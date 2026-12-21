@@ -136,15 +136,19 @@ html {
 
 .animate-orbit-slow {
   animation: orbit-spin 48s linear infinite;
+  will-change: transform;
 }
 
 .animate-orbit-counter {
   animation: orbit-counter-spin 48s linear infinite;
+  will-change: transform;
 }
 
-.orbit-stage:hover .animate-orbit-slow,
-.orbit-stage:hover .animate-orbit-counter {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .orbit-stage:hover .animate-orbit-slow,
+  .orbit-stage:hover .animate-orbit-counter {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

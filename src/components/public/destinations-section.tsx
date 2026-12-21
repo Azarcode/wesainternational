@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Globe2 } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Globe2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CountryFlag, STUDY_COUNTRIES } from "./country-flags";
 import { Reveal } from "./motion-reveal";
@@ -24,6 +24,7 @@ export function DestinationsSection() {
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const activeCountry = STUDY_COUNTRIES[activeIndex];
 
@@ -35,6 +36,16 @@ export function DestinationsSection() {
     return () => clearInterval(timer);
   }, [isPaused, prefersReducedMotion]);
 
+  function handlePrev() {
+    setActiveIndex(
+      (prev) => (prev - 1 + STUDY_COUNTRIES.length) % STUDY_COUNTRIES.length
+    );
+  }
+
+  function handleNext() {
+    setActiveIndex((prev) => (prev + 1) % STUDY_COUNTRIES.length);
+  }
+
   return (
     <section
       id="destinations"
@@ -43,105 +54,107 @@ export function DestinationsSection() {
       <div className="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-6">
         <div
           className="orbit-stage grid items-center gap-10 lg:grid-cols-12 lg:gap-8"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setIsPaused(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") setIsPaused(false);
+          }}
         >
-          {/* Left Column: Beautiful Countries We Guide You To */}
+          {/* Left Column: Clean Editorial Countries We Guide You To */}
           <Reveal className="lg:col-span-5 xl:col-span-6">
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#0043A7]/20 bg-[#EEF4FF] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#0043A7]">
                 <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Study &amp; Immigration Destinations</span>
               </div>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-[#0B1E4A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-                Countries we guide you to
+
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-[#0B1E4A] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]">
+                Countries we{" "}
+                <span className="text-[#0043A7]">guide you to</span>
               </h2>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base lg:mx-0">
-                Select any destination to explore admissions, career pathways,
-                and visa support tailored to your goals.
+
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base lg:mx-0">
+                From the UK, USA, and Canada to Australia, New Zealand, Ireland,
+                and leading European nations — our counselors match your career
+                ambitions with top universities and smooth visa pathways.
               </p>
-            </div>
 
-            {/* Responsive Interactive Country Cards */}
-            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {STUDY_COUNTRIES.map((country, idx) => {
-                const isSelected = idx === activeIndex;
-                const isLast = idx === STUDY_COUNTRIES.length - 1;
-
-                return (
-                  <button
-                    key={country.code}
-                    type="button"
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onFocus={() => setActiveIndex(idx)}
-                    onClick={() => setActiveIndex(idx)}
-                    aria-pressed={isSelected}
-                    className={cn(
-                      "group flex items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0043A7]",
-                      isLast && "sm:col-span-2",
-                      isSelected
-                        ? "border-[#0043A7] bg-[#0043A7] text-white shadow-[0_12px_26px_-8px_rgba(0,67,167,0.45)] -translate-y-0.5"
-                        : "border-[#E2E8F0] bg-white text-[#0B1E4A] shadow-2xs hover:-translate-y-0.5 hover:border-[#0043A7]/40 hover:bg-[#EEF4FF]"
-                    )}
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span
-                        className={cn(
-                          "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-xs ring-2 transition-transform duration-200 group-hover:scale-105",
-                          isSelected ? "ring-white/40" : "ring-[#E2E8F0]"
-                        )}
-                      >
-                        <CountryFlag
-                          code={country.code}
-                          className="h-full w-full rounded-full"
-                        />
-                      </span>
-
-                      <div className="min-w-0">
-                        <h3
-                          className={cn(
-                            "truncate text-sm font-extrabold tracking-tight sm:text-[15px]",
-                            isSelected ? "text-white" : "text-[#0B1E4A]"
-                          )}
-                        >
-                          {country.name}
-                        </h3>
-                        <p
-                          className={cn(
-                            "truncate text-xs font-medium",
-                            isSelected ? "text-blue-100" : "text-[#64748B]"
-                          )}
-                        >
-                          {country.regionTag}
-                        </p>
-                      </div>
+              {/* Active Country Spotlight Summary */}
+              <div className="mx-auto mt-6 max-w-xl rounded-3xl border border-[#DCE5F2] bg-white p-5 text-left shadow-[0_12px_32px_-12px_rgba(11,30,74,0.12)] lg:mx-0">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-50 p-0.5 ring-2 ring-[#0043A7]/20">
+                      <CountryFlag
+                        code={activeCountry.code}
+                        className="h-full w-full rounded-full"
+                      />
+                    </span>
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#0043A7]">
+                        {activeCountry.regionTag}
+                      </p>
+                      <h3 className="text-lg font-extrabold text-[#0B1E4A]">
+                        {activeCountry.name}
+                      </h3>
                     </div>
+                  </div>
 
-                    <ArrowRight
-                      className={cn(
-                        "h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5",
-                        isSelected ? "text-white" : "text-[#0043A7]"
-                      )}
-                      aria-hidden="true"
-                    />
-                  </button>
-                );
-              })}
-            </div>
+                  {/* Manual Prev/Next Stepper (great on mobile & desktop) */}
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Previous country"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#0B1E4A] transition-colors hover:border-[#0043A7] hover:bg-[#0043A7] hover:text-white cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Next country"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#0B1E4A] transition-colors hover:border-[#0043A7] hover:bg-[#0043A7] hover:text-white cursor-pointer"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
 
-            <div className="mt-6 flex justify-center lg:justify-start">
-              <Link
-                href="#contact"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#0043A7] to-[#1D4ED8] px-6 text-sm font-bold text-white shadow-[0_10px_24px_-6px_rgba(0,67,167,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#002B70] hover:to-[#0043A7] hover:shadow-lg"
-              >
-                <span>Enquire for {activeCountry.name}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+                <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                  {activeCountry.summary}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="#contact"
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#0043A7] to-[#1D4ED8] px-5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#002B70] hover:to-[#0043A7]"
+                  >
+                    <span>Enquire for {activeCountry.name}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </Reveal>
 
           {/* Right Column: Auto-Rotating Global Circle Showcase */}
-          <div className="relative flex items-center justify-center lg:col-span-7 xl:col-span-6">
+          <div
+            className="relative flex items-center justify-center touch-pan-y lg:col-span-7 xl:col-span-6"
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+              const diff = touchStartX.current - endX;
+              if (Math.abs(diff) > 36) {
+                if (diff > 0) handleNext();
+                else handlePrev();
+              }
+              touchStartX.current = null;
+            }}
+          >
             {/* Ambient Soft Radial Halo */}
             <div
               className="pointer-events-none absolute top-1/2 left-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0043A7]/8 blur-3xl sm:h-[420px] sm:w-[420px]"
@@ -176,7 +189,9 @@ export function DestinationsSection() {
                       <div className="animate-orbit-counter">
                         <button
                           type="button"
-                          onMouseEnter={() => setActiveIndex(idx)}
+                          onPointerEnter={(e) => {
+                            if (e.pointerType === "mouse") setActiveIndex(idx);
+                          }}
                           onFocus={() => setActiveIndex(idx)}
                           onClick={() => setActiveIndex(idx)}
                           aria-label={`Select ${country.name}`}
