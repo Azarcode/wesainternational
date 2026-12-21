@@ -180,12 +180,115 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="scroll-mt-24 bg-white py-12 sm:py-16 lg:py-20"
+      className="scroll-mt-24 overflow-x-clip bg-white py-10 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-6">
-        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-7">
-          {/* Left Column (8 cols): Mobile Horizontal Scroll + Desktop 2x3 Service Cards Grid */}
-          <div className="flex flex-col lg:col-span-7 xl:col-span-8">
+        {/* ================= MOBILE: 1-by-1 Scroll-Animated Cards ================= */}
+        <div className="sm:hidden">
+          <Reveal>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0043A7]">
+              What We Do
+            </p>
+            <h2 className="mt-1.5 text-2xl font-bold uppercase tracking-tight text-[#0B1E4A]">
+              Counseling &amp; Immigration Services
+            </h2>
+            <div className="mt-2.5 flex items-center gap-2" aria-hidden="true">
+              <span className="h-[2.5px] w-9 rounded-full bg-[#0043A7]" />
+              <span className="h-[2.5px] w-16 rounded-full bg-[#CBD5E1]" />
+            </div>
+          </Reveal>
+
+          <div className="mt-6 flex flex-col gap-5">
+            {SERVICES_LIST.map((service, idx) => {
+              const Icon = service.icon;
+
+              return (
+                <motion.article
+                  key={service.id}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, y: 32, scale: 0.98 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx === 0 ? 0.05 : 0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{ borderTopColor: service.accentColor }}
+                  className="overflow-hidden rounded-3xl border border-[#E2E8F0] border-t-4 bg-[#F8FAFC] shadow-[0_12px_30px_-14px_rgba(11,30,74,0.18)]"
+                >
+                  {/* Full-width Card Image */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                    <Image
+                      src={service.image}
+                      alt={service.imageAlt}
+                      fill
+                      sizes="100vw"
+                      className="object-cover"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1E4A]/65 via-transparent to-transparent"
+                      aria-hidden="true"
+                    />
+                    <span
+                      style={{ backgroundColor: service.accentColor }}
+                      className="absolute left-3.5 bottom-3.5 flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-md"
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    {/* <span className="absolute right-3.5 top-3.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-[#0B1E4A] backdrop-blur-xs">
+                      {String(idx + 1).padStart(2, "0")} /{" "}
+                      {String(SERVICES_LIST.length).padStart(2, "0")}
+                    </span> */}
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="p-5">
+                    <h3 className="text-lg font-extrabold tracking-tight text-[#0B1E4A]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                      {service.fullDescription}
+                    </p>
+
+                    <ul className="mt-4 space-y-2 border-t border-[#E2E8F0] pt-4">
+                      {service.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-[13px] font-medium text-[#1E293B]"
+                        >
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#0043A7]"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5">
+                      <Link
+                        href="#contact"
+                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0043A7] px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#003585]"
+                      >
+                        <span>Book Counseling</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ================= DESKTOP / LAPTOP: Unchanged Layout + Arrows ================= */}
+        <div className="hidden items-stretch gap-7 sm:grid lg:grid-cols-12 lg:gap-7">
+          {/* Left Column: 2x3 Detailed Grid on Desktop */}
+          <div className="min-w-0 flex flex-col lg:col-span-7 xl:col-span-8">
             <Reveal>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0043A7]">
                 What We Do
@@ -199,7 +302,7 @@ export function ServicesSection() {
               </div>
             </Reveal>
 
-            <div className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:mt-7 sm:grid sm:flex-1 sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0">
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex-1 sm:gap-4">
               {SERVICES_LIST.map((service, idx) => {
                 const Icon = service.icon;
                 const isSelected = activeIndex === idx;
@@ -226,7 +329,7 @@ export function ServicesSection() {
                         isHovered ? "#002B70" : service.accentColor,
                     }}
                     className={cn(
-                      "group relative flex w-[82vw] max-w-[320px] shrink-0 snap-center items-center gap-4 rounded-2xl border border-[#E2E8F0] border-r-4 p-4 text-left transition-all duration-300 cursor-pointer sm:w-full sm:max-w-none",
+                      "group relative flex w-full flex-col items-start gap-2.5 rounded-2xl border border-[#E2E8F0] border-r-4 p-3 text-left transition-all duration-300 cursor-pointer sm:flex-row sm:items-center sm:gap-4 sm:p-4",
                       isHovered
                         ? "bg-[#0043A7] text-white shadow-lg sm:-translate-y-0.5"
                         : isSelected
@@ -235,18 +338,18 @@ export function ServicesSection() {
                       service.hoverBgClass
                     )}
                   >
-                    {/* Left Thumbnail from public/service (X).jpg / post.jpg */}
-                    <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded-xl border border-white/60 bg-slate-200 shadow-xs sm:h-20 sm:w-20">
+                    {/* Thumbnail */}
+                    <div className="relative h-14 w-full shrink-0 overflow-hidden rounded-xl border border-white/60 bg-slate-200 shadow-xs sm:h-20 sm:w-20">
                       <Image
                         src={service.image}
                         alt={service.imageAlt}
                         fill
-                        sizes="80px"
+                        sizes="(max-width: 640px) 45vw, 80px"
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       <span
                         className={cn(
-                          "absolute right-1 bottom-1 flex h-6 w-6 items-center justify-center rounded-lg shadow-xs transition-colors",
+                          "absolute right-1.5 bottom-1.5 flex h-6 w-6 items-center justify-center rounded-lg shadow-xs transition-colors",
                           isHovered
                             ? "bg-white text-[#0043A7]"
                             : "bg-[#0043A7]/90 text-white"
@@ -256,11 +359,11 @@ export function ServicesSection() {
                       </span>
                     </div>
 
-                    {/* Card Title + Short Description */}
+                    {/* Card Title + Desktop Short Description */}
                     <div className="min-w-0 flex-1">
                       <h3
                         className={cn(
-                          "text-sm font-extrabold uppercase tracking-wide transition-colors sm:text-[15px]",
+                          "text-xs leading-snug font-extrabold uppercase tracking-wide transition-colors sm:text-[15px]",
                           isHovered ? "text-white" : "text-[#0B1E4A]"
                         )}
                       >
@@ -268,7 +371,7 @@ export function ServicesSection() {
                       </h3>
                       <p
                         className={cn(
-                          "mt-1 line-clamp-2 text-xs leading-relaxed transition-colors sm:text-[13px]",
+                          "mt-1 hidden line-clamp-2 text-[13px] leading-relaxed transition-colors sm:block",
                           isHovered ? "text-blue-100" : "text-[#475569]"
                         )}
                       >
@@ -281,9 +384,9 @@ export function ServicesSection() {
             </div>
           </div>
 
-          {/* Right Column (4/5 cols): Interactive / Auto-Horizontal Animated Service Details */}
+          {/* Right Column: Service Details Card */}
           <div
-            className="flex flex-col lg:col-span-5 xl:col-span-4"
+            className="min-w-0 flex flex-col lg:col-span-5 xl:col-span-4"
             onPointerEnter={(e) => {
               if (e.pointerType === "mouse") setIsPanelPaused(true);
             }}
@@ -291,46 +394,21 @@ export function ServicesSection() {
               if (e.pointerType === "mouse") setIsPanelPaused(false);
             }}
           >
-            <Reveal delay={0.05} className="flex items-end justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0043A7]">
-                  Service Overview
-                </p>
-                <h3 className="mt-1.5 text-2xl font-bold uppercase tracking-tight text-[#0B1E4A] sm:text-3xl">
-                  Service Details
-                </h3>
-                <div
-                  className="mt-2.5 flex items-center gap-2"
-                  aria-hidden="true"
-                >
-                  <span className="h-[2.5px] w-9 rounded-full bg-[#0043A7]" />
-                  <span className="h-[2.5px] w-16 rounded-full bg-[#CBD5E1]" />
-                </div>
-              </div>
-
-              {/* Manual Prev/Next Stepper Buttons */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous service"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE5F2] bg-white text-[#0B1E4A] shadow-2xs transition-colors hover:border-[#0043A7] hover:bg-[#0043A7] hover:text-white cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next service"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE5F2] bg-white text-[#0B1E4A] shadow-2xs transition-colors hover:border-[#0043A7] hover:bg-[#0043A7] hover:text-white cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+            <Reveal delay={0.05}>
+              <h3 className="text-xl font-bold uppercase tracking-tight text-[#0B1E4A] sm:text-3xl">
+                Service Details
+              </h3>
+              <div
+                className="mt-2 flex items-center gap-2"
+                aria-hidden="true"
+              >
+                <span className="h-[2.5px] w-9 rounded-full bg-[#0043A7]" />
+                <span className="h-[2.5px] w-16 rounded-full bg-[#CBD5E1]" />
               </div>
             </Reveal>
 
             <div
-              className="relative mt-6 flex flex-1 flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#0043A7] via-[#003585] to-[#002B70] p-5 text-white shadow-[0_18px_40px_-12px_rgba(0,43,112,0.45)] touch-pan-y sm:mt-7 sm:p-6"
+              className="relative mt-5 flex flex-1 flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#0043A7] via-[#003585] to-[#002B70] p-4 text-white shadow-[0_18px_40px_-12px_rgba(0,43,112,0.45)] touch-pan-y sm:mt-7 sm:p-6"
               onTouchStart={(e) => {
                 touchStartX.current = e.touches[0]?.clientX ?? null;
               }}
@@ -360,8 +438,7 @@ export function ServicesSection() {
                     className="flex h-full flex-col justify-between"
                   >
                     <div>
-                      {/* Spotlight Photo */}
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/20 bg-[#002B70]">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/20 bg-[#002B70] sm:aspect-[16/10]">
                         <Image
                           src={activeService.image}
                           alt={activeService.imageAlt}
@@ -375,7 +452,7 @@ export function ServicesSection() {
                         />
                       </div>
 
-                      <h4 className="mt-4 text-xl font-bold tracking-tight text-white">
+                      <h4 className="mt-4 text-lg font-bold tracking-tight text-white sm:text-xl">
                         {activeService.title}
                       </h4>
 
@@ -412,28 +489,48 @@ export function ServicesSection() {
                 </AnimatePresence>
               </div>
 
-              {/* Horizontal Slide Dots */}
-              <div className="mt-4 flex items-center justify-center gap-1.5 border-t border-white/15 pt-3.5">
-                {SERVICES_LIST.map((service, idx) => {
-                  const isDotActive = activeIndex === idx;
-                  return (
-                    <button
-                      key={service.id}
-                      type="button"
-                      onClick={() => {
-                        setHoveredIndex(null);
-                        setAutoIndex(idx);
-                      }}
-                      aria-label={`View ${service.title}`}
-                      className={cn(
-                        "h-2 rounded-full transition-all duration-300 cursor-pointer",
-                        isDotActive
-                          ? "w-7 bg-white"
-                          : "w-2 bg-white/35 hover:bg-white/70"
-                      )}
-                    />
-                  );
-                })}
+              {/* Horizontal Slide Dots + Laptop Prev/Next Arrows */}
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/15 pt-3.5">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous service"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <div className="flex items-center justify-center gap-1.5">
+                  {SERVICES_LIST.map((service, idx) => {
+                    const isDotActive = activeIndex === idx;
+                    return (
+                      <button
+                        key={service.id}
+                        type="button"
+                        onClick={() => {
+                          setHoveredIndex(null);
+                          setAutoIndex(idx);
+                        }}
+                        aria-label={`View ${service.title}`}
+                        className={cn(
+                          "h-2 rounded-full transition-all duration-300 cursor-pointer",
+                          isDotActive
+                            ? "w-7 bg-white"
+                            : "w-2 bg-white/35 hover:bg-white/70"
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next service"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>
