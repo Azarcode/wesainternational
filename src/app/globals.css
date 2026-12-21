@@ -1,8 +1,59 @@
 @import "tailwindcss";
 
 :root {
+  --background: #f8fafc;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --accent: #0f766e;
+  --accent-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e5e7eb;
+  --sidebar: #111827;
+
+  --brand-primary: #2563eb;
+  --brand-primary-hover: #1d4ed8;
+  --ui-border: #e5e7eb;
+  --ui-text: #111827;
+  --ui-surface-muted: #f8fafc;
+}
+
+.admin-theme {
+  --background: #f4f7fc;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --primary: #0043a7;
+  --primary-foreground: #ffffff;
+  --border: #dce5f2;
+  --brand-primary: #0043a7;
+  --brand-primary-hover: #003585;
+  --ui-border: #dce5f2;
+  --ui-text: #172033;
+  --ui-surface-muted: #f4f7fc;
+}
+
+.public-theme {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --primary: #0043a7;
+  --primary-foreground: #ffffff;
+  --border: #e2e8f0;
+  --brand-primary: #0043a7;
+  --brand-primary-hover: #002b70;
+  --ui-border: #e2e8f0;
+  --ui-text: #172033;
+  --ui-surface-muted: #ffffff;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-heading-condensed {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
@@ -12,15 +63,102 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-33.3333%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-33.3333%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 28s linear infinite;
+}
+
+@keyframes country-marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-country-marquee {
+  animation: country-marquee-scroll 34s linear infinite;
+}
+
+.group:hover .animate-country-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 48s linear infinite;
+}
+
+.animate-orbit-counter {
+  animation: orbit-counter-spin 48s linear infinite;
+}
+
+.orbit-stage:hover .animate-orbit-slow,
+.orbit-stage:hover .animate-orbit-counter {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-country-marquee,
+  .animate-orbit-slow,
+  .animate-orbit-counter {
+    animation: none;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
