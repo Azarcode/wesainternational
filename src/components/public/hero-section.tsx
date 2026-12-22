@@ -96,11 +96,11 @@ export function HeroSection() {
             <span>Career Counseling &amp; Global Immigration</span>
           </div> */}
 
-          <h1 className="mt-5 text-[2.45rem] leading-[1.06] font-extrabold tracking-[-0.035em] text-[#0B1E4A] sm:text-6xl lg:text-[4.35rem] lg:leading-[1.03]">
-            Shape your global{" "}
+          <h1 className="mt-5 text-[2.25rem] leading-[1.08] font-extrabold tracking-[-0.035em] text-[#0B1E4A] sm:text-5xl lg:text-[4rem] lg:leading-[1.05]">
+            Your Gateway to{" "}
             <span className="relative inline-block">
               <span className="bg-gradient-to-r from-[#0043A7] via-[#1D4ED8] to-[#0284C7] bg-clip-text text-transparent">
-                career &amp; migration
+                Study Abroad &amp; Global Travel
               </span>
               <svg
                 viewBox="0 0 320 14"
@@ -122,29 +122,38 @@ export function HeroSection() {
           {/* Shorter sentence on mobile, full sentence on sm+ */}
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed font-medium text-[#1E3A5F] sm:text-base lg:text-[1.1rem]">
             <span className="sm:hidden">
-              Study abroad{" "}
-              <span className="font-bold text-[#0043A7]">career counseling</span>
+              7+ years of expertise in{" "}
+              <span className="font-bold text-[#0043A7]">
+                study abroad counseling
+              </span>
               ,{" "}
               <span className="font-bold text-[#0B1E4A]">
                 university admissions
               </span>{" "}
               &amp;{" "}
-              <span className="font-bold text-[#0043A7]">visa guidance</span>.
+              <span className="font-bold text-[#0043A7]">
+                tourist visa services
+              </span>
+              .
             </span>
             <span className="hidden sm:inline">
-              Combined{" "}
+              Backed by{" "}
               <span className="font-bold text-[#0043A7]">
-                study abroad career counseling
+                7+ years of expertise
+              </span>
+              , we offer seamless{" "}
+              <span className="font-bold text-[#0B1E4A]">
+                study abroad counseling
               </span>
               ,{" "}
-              <span className="font-bold text-[#0B1E4A]">
+              <span className="font-bold text-[#0043A7]">
                 university admissions
               </span>
-              , and end-to-end{" "}
-              <span className="font-bold text-[#0043A7]">
-                visa &amp; immigration services
+              , and{" "}
+              <span className="font-bold text-[#0B1E4A]">
+                tourist visa services
               </span>{" "}
-              — guiding your next chapter across top international destinations.
+              to top Western countries.
             </span>
           </p>
 

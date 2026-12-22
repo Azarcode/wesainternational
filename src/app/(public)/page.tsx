@@ -11,10 +11,30 @@ import { ServicesSection } from "@/components/public/services-section";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "WESA International | Career Counseling, Study Abroad & Immigration Services",
+      "WESA International",
   },
   description:
-    "Shape your global career and migration path with WESA International. Study abroad career counseling, undergraduate & postgraduate admissions, IELTS & interview training, and visa services for the UK, USA, Canada, Australia, New Zealand, Ireland, and Europe.",
+    "Welcome to WESA International — backed by 7+ years of expertise in personalized Study Abroad guidance, university admissions, and reliable Tourist & Visit Visa services for the UK, USA, Canada, Australia, New Zealand, Ireland, and Europe.",
+  keywords: [
+    "WESA International",
+    "Study Abroad Counseling",
+    "Western Tourist Visas",
+    "Schengen Visitor Visa",
+    "UK USA Canada Australia Study Abroad",
+    "Down Hill Malappuram Education Consultancy",
+  ],
+  openGraph: {
+    title: "WESA International | Your Gateway to Study Abroad & Global Travel",
+    description:
+      "7+ years of expertise in Study Abroad counseling, university admissions, and Western Tourist & Visit Visa services.",
+    type: "website",
+    images: [
+      {
+        url: "/Education to Global Adventures.png",
+        alt: "WESA International — Study Abroad & Global Travel",
+      },
+    ],
+  },
 };
 
 export default function HomePage() {

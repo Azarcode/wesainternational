@@ -15,11 +15,34 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "WESA | Client Services & Admin Platform",
-    template: "%s | WESA",
+    default: "WESA International | Study Abroad & Western Tourist Visas",
+    template: "%s | WESA International",
   },
   description:
-    "Submit service enquiries and manage customers, documents, packages, and staff access securely.",
+    "Welcome to WESA International — your one-stop destination for global travel and overseas education. Backed by 7+ years of experience in personalized Study Abroad guidance and Western Tourist & Visit Visa services.",
+  keywords: [
+    "WESA International",
+    "Study Abroad Consultancy Malappuram",
+    "Western Tourist Visa Services",
+    "UK Student Visa",
+    "USA F-1 and Tourist Visa",
+    "Canada Study Permit and Visitor Visa",
+    "Schengen Tourist Visa",
+    "Australia Study and Visitor Visa",
+    "Overseas Education Counseling",
+  ],
+  openGraph: {
+    title: "WESA International | Study Abroad & Western Tourist Visas",
+    description:
+      "7+ years of industry experience in personalized Study Abroad guidance, university admissions, and reliable Western Tourist Visa services.",
+    type: "website",
+    images: [
+      {
+        url: "/Education to Global Adventures.png",
+        alt: "WESA International — Education to Global Adventures",
+      },
+    ],
+  },
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     shortcut: "/favicon.png",

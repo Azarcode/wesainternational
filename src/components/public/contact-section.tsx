@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { PublicEnquiryForm } from "@/components/enquiries/public-enquiry-form";
 import { InstagramIcon } from "./instagram-icon";
+import { MapAddressActions } from "./map-address-actions";
 import { Reveal } from "./motion-reveal";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
@@ -9,8 +10,6 @@ const INSTAGRAM_URL =
 const WHATSAPP_URL = "https://wa.me/919946335007";
 const GOOGLE_MAPS_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3380.482091861699!2d76.06888367427503!3d11.049679054095728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba64b000458ac59%3A0xf5f77f6f4fdd62b2!2sWesa%20International%20LLP!5e1!3m2!1sen!2sin!4v1796636601660!5m2!1sen!2sin";
-const GOOGLE_MAPS_LINK =
-  "https://www.google.com/maps/search/?api=1&query=Wesa+International+LLP";
 
 export function ContactSection() {
   return (
@@ -27,8 +26,9 @@ export function ContactSection() {
             Start Your Career &amp; Immigration Journey
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
-            Have questions about UG/PG courses, UK &amp; global admissions,
-            IELTS training, or student visas? Connect with our counselors today.
+            Have questions about UG/PG courses, university admissions, tourist
+            &amp; visitor visas, or student visas? Connect with our counselors
+            today.
           </p>
         </Reveal>
 
@@ -149,8 +149,7 @@ export function ContactSection() {
               </div>
 
               <div className="mt-6 border-t border-white/15 pt-4 text-xs font-medium text-blue-100">
-                Consultants in India &amp; UK • Bespoke UG/PG, IELTS &amp; Visa
-                Guidance
+                7+ Years Expertise • Study Abroad &amp; Tourist Visa Support
               </div>
             </div>
           </Reveal>
@@ -163,26 +162,24 @@ export function ContactSection() {
 
         {/* Full-Width Office Location Map */}
         <Reveal delay={0.1} className="mt-7">
-          <div className="overflow-hidden rounded-3xl border border-[#DCE5F2] bg-white shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3.5">
-              <div className="flex items-center gap-2">
-                <MapPin
-                  className="h-4 w-4 shrink-0 text-[#0043A7]"
-                  aria-hidden="true"
-                />
-                <span className="text-sm font-bold text-[#0B1E4A]">
-                  Wesa International LLP
-                </span>
+          <div className="overflow-hidden rounded-3xl border border-[#DCE5F2] bg-white shadow-sm">
+            <div className="flex flex-col justify-between gap-4 border-b border-[#DCE5F2] bg-gradient-to-r from-[#F8FAFC] via-[#EEF4FF]/75 to-[#F8FAFC] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+              <div className="flex items-start gap-3 sm:items-center">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0043A7] text-white shadow-xs">
+                  <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0043A7]">
+                    Visit Our Office
+                  </p>
+                  <p className="mt-0.5 text-sm font-bold text-[#0B1E4A]">
+                    Wesa International LLP &mdash; Town Square Building, 2nd
+                    Floor, Down Hill, Malappuram
+                  </p>
+                </div>
               </div>
-              <a
-                href={GOOGLE_MAPS_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full bg-[#EEF4FF] px-3 py-1 text-xs font-bold text-[#0043A7] transition-colors hover:bg-[#0043A7] hover:text-white"
-              >
-                <span>Open in Google Maps</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+
+              <MapAddressActions />
             </div>
             <div className="h-[260px] w-full sm:h-[320px]">
               <iframe

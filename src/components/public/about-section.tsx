@@ -2,38 +2,38 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpen,
-  Globe2,
+  Award,
   GraduationCap,
-  MapPin,
+  Handshake,
   MessageSquareCheck,
+  PlaneTakeoff,
 } from "lucide-react";
 import { Reveal } from "./motion-reveal";
 
 const ABOUT_HIGHLIGHTS = [
   {
-    title: "UG & PG Courses Worldwide",
+    title: "7 Years of Experience",
     description:
-      "We organise undergraduate and postgraduate courses at leading universities across the world.",
+      "Proven industry expertise guiding students and travelers with clarity, accuracy, and care.",
+    icon: Award,
+  },
+  {
+    title: "Personalized Study Abroad",
+    description:
+      "Tailored overseas education guidance from course selection to university admissions.",
     icon: GraduationCap,
   },
   {
-    title: "Dedicated Consultants in UK",
+    title: "Western Tourist Visas",
     description:
-      "On-ground consultants in the UK ready to advise directly on education and career options.",
-    icon: MapPin,
+      "Reliable tourist and visitor visa services built for top Western destinations.",
+    icon: PlaneTakeoff,
   },
   {
-    title: "Bespoke Programme Guidance",
+    title: "Every Step Partnership",
     description:
-      "Personalized educational programme matching tailored to your academic strengths and goals.",
-    icon: Globe2,
-  },
-  {
-    title: "Interview & IELTS Training",
-    description:
-      "Targeted university interview coaching and friendly, confidence-building IELTS preparation.",
-    icon: BookOpen,
+      "Dedicated support standing beside you from initial counseling to visa approvals.",
+    icon: Handshake,
   },
 ] as const;
 
@@ -45,7 +45,7 @@ export function AboutSection() {
     >
       <div className="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Side: Rich Editorial Content & 2x2 Feature Cards */}
+          {/* Left Side: Welcome Copy & Highlight Pillars */}
           <Reveal className="space-y-6 lg:col-span-6">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#0043A7]/20 bg-[#EEF4FF] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#0043A7]">
@@ -54,27 +54,37 @@ export function AboutSection() {
               </div>
 
               <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-[#0B1E4A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-                A Leading Abroad Education Consultancy{" "}
-                <span className="text-[#0043A7]">in India &amp; the UK</span>
+                Your One-Stop Destination for{" "}
+                <span className="text-[#0043A7]">
+                  Global Travel &amp; Overseas Education
+                </span>
               </h2>
             </div>
 
             <div className="space-y-3 text-sm leading-relaxed text-[#334155] sm:text-base">
               <p>
                 <strong className="font-bold text-[#0B1E4A]">
-                  WESA International
+                  Welcome to Wesa
                 </strong>{" "}
-                is a leading abroad education consultancy in India. We organise
-                undergraduate and postgraduate courses across the world, helping
-                students match their ambitions with accredited global
-                universities.
+                — your one-stop destination for global travel and overseas
+                education. Backed by{" "}
+                <span className="font-bold text-[#0043A7]">
+                  7 years of industry experience
+                </span>
+                , we specialize in personalized{" "}
+                <span className="font-bold text-[#0B1E4A]">
+                  Study Abroad guidance
+                </span>{" "}
+                and reliable{" "}
+                <span className="font-bold text-[#0043A7]">
+                  Tourist Visa services
+                </span>{" "}
+                for Western countries.
               </p>
               <p>
-                We also have dedicated consultants in the UK who advise directly
-                on international education and long-term career options. Our
-                team provides bespoke educational programme guidance, university
-                interview training, and IELTS training in a supportive, friendly
-                atmosphere.
+                From university admissions to visa approvals, we stand with you
+                as a dedicated partner at every step of your international
+                journey.
               </p>
             </div>
 
@@ -108,68 +118,44 @@ export function AboutSection() {
                 href="#contact"
                 className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-[#0043A7] to-[#1D4ED8] px-7 text-sm font-bold text-white shadow-[0_10px_24px_-6px_rgba(0,67,167,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#002B70] hover:to-[#0043A7] hover:shadow-lg"
               >
-                <span>Speak with our counselors</span>
+                <span>Start Your Journey</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <span className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0B1E4A]">
                 <span className="h-2 w-2 rounded-full bg-[#00B25A]" />
-                Friendly IELTS &amp; Interview Prep
+                7+ Years Trusted Expertise
               </span>
             </div>
           </Reveal>
 
-          {/* Right Side: Layered Editorial Visual Composition */}
+          {/* Right Side: Education to Global Adventures Visual */}
           <Reveal delay={0.1} className="lg:col-span-6">
-            <div className="relative w-full pb-6 sm:pb-8">
+            <div className="relative w-full">
               <div
                 className="absolute -inset-2 rounded-[2.25rem] bg-gradient-to-tr from-[#EEF4FF] via-[#E0ECFF] to-[#F8FAFC] sm:-inset-3"
                 aria-hidden="true"
               />
 
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white bg-white shadow-xl">
-                <Image
-                  src="/service (4).jpg"
-                  alt="International university graduates celebrating global academic success"
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#001D4D]/75 via-[#002B70]/15 to-transparent"
-                  aria-hidden="true"
-                />
-
-                {/* Bottom Overlay Banner */}
-                <div className="absolute right-4 bottom-4 left-4 rounded-2xl border border-white/25 bg-[#0043A7]/90 p-4 text-white backdrop-blur-md sm:right-5 sm:bottom-5 sm:left-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blue-200">
-                        India &amp; UK Advisory Network
-                      </p>
-                      <p className="mt-0.5 text-sm font-bold text-white sm:text-base">
-                        UG &amp; PG Courses • Bespoke Guidance • IELTS &amp;
-                        Interview Training
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Secondary Consultation Inset Card (sm+) */}
-              <div className="absolute -top-4 right-4 hidden w-48 overflow-hidden rounded-2xl border-2 border-white bg-white shadow-xl sm:block lg:right-6">
-                <div className="relative aspect-[16/10] w-full">
+              <div className="relative overflow-hidden rounded-3xl border border-[#DCE5F2] bg-white shadow-xl">
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
                   <Image
-                    src="/service (2).jpg"
-                    alt="Friendly one-on-one study abroad consultation"
+                    src="/Education to Global Adventures.png"
+                    alt="Graduation cap and books connected to passport, suitcase, and airplane representing study abroad and global travel"
                     fill
-                    sizes="192px"
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>
-                <div className="bg-[#0B1E4A] px-3 py-2 text-center">
-                  <p className="text-[11px] font-bold tracking-wide text-white">
-                    Friendly Atmosphere
+
+                {/* Clean Caption Strip Below Artwork */}
+                <div className="border-t border-white/15 bg-gradient-to-r from-[#0043A7] to-[#002B70] px-5 py-4 text-white">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blue-200">
+                    7 Years of Industry Experience
+                  </p>
+                  <p className="mt-0.5 text-sm font-bold text-white sm:text-base">
+                    University Admissions &bull; Western Tourist Visas &bull;
+                    Visa Approvals
                   </p>
                 </div>
               </div>

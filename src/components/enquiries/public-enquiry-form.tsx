@@ -28,7 +28,7 @@ type PublicEnquiryFormValues = z.input<typeof publicEnquirySchema>;
 const QUICK_TOPICS = [
   "UG / PG Admissions",
   "UK & Global Visas",
-  "IELTS Training",
+  "Tourist / Visitor Visas",
   "Interview Prep",
   "Career Counseling",
 ] as const;
@@ -371,7 +371,7 @@ export function PublicEnquiryForm() {
               <Textarea
                 id="message"
                 rows={4}
-                placeholder="Tell us your preferred country, UG/PG course interest, IELTS or visa counseling needs..."
+                placeholder="Tell us your preferred country, UG/PG course interest, or tourist and student visa needs..."
                 aria-invalid={Boolean(errors.message)}
                 className={cn(
                   "min-h-[112px] rounded-xl border-[#DCE5F2] bg-[#F8FAFC]/80 pt-3 pl-10 text-sm font-medium text-[#0B1E4A] transition-all focus:border-[#0043A7] focus:bg-white focus:ring-4 focus:ring-[#0043A7]/10",

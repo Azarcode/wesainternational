@@ -3,10 +3,10 @@
 import { Compass, Globe, GraduationCap, ShieldCheck } from "lucide-react";
 
 const MARQUEE_ITEMS = [
-  { label: "Career Counseling", emphasized: true, icon: Compass },
+  { label: "Study Abroad Counseling", emphasized: true, icon: Compass },
   { label: "University Admissions", emphasized: false, icon: GraduationCap },
-  { label: "Visa & Immigration", emphasized: true, icon: ShieldCheck },
-  // { label: "Global Mobility Pathways", emphasized: false, icon: Globe },
+  { label: "Tourist & Visit Visas", emphasized: true, icon: ShieldCheck },
+  { label: "Global Travel Assistance", emphasized: false, icon: Globe },
 ] as const;
 
 function MarqueeTrack({ reverse = false }: { reverse?: boolean }) {

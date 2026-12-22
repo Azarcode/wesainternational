@@ -11,9 +11,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  FileText,
   GraduationCap,
   PlaneLanding,
+  PlaneTakeoff,
   ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -34,34 +34,34 @@ interface ServiceItem {
 
 const SERVICES_LIST: readonly ServiceItem[] = [
   {
-    id: "career-counseling",
-    title: "Career & Country Counseling",
+    id: "study-abroad-counseling",
+    title: "Study Abroad Counseling",
     shortDesc:
-      "One-on-one profile evaluation matching your strengths with the right study & career destination.",
+      "Bespoke career & country guidance for undergraduate and postgraduate study pathways worldwide.",
     fullDescription:
-      "Our counselors evaluate your academic background, career ambitions, and budget to map out the strongest international study and migration pathway across the UK, USA, Canada, Australia, New Zealand, Ireland, and Europe.",
+      "Backed by 7+ years of expertise, our counselors evaluate your academic profile and career goals to recommend the right undergraduate or postgraduate courses across top global universities.",
     highlights: [
-      "1-on-1 career & eligibility assessment",
-      "Country comparison & post-study prospects",
-      "Clear intake & timeline roadmap",
+      "1-on-1 career & course counseling",
+      "Bespoke UG & PG programme roadmap",
+      "UK & India advisor guidance",
     ],
     image: "/service (2).jpg",
-    imageAlt: "Career counselor greeting a student at a consultation desk",
+    imageAlt: "Study abroad counselor greeting a student at a consultation desk",
     accentColor: "#00B25A",
     hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
     icon: Compass,
   },
   {
     id: "university-admissions",
-    title: "University Admissions",
+    title: "University Admissions & IELTS",
     shortDesc:
-      "Tailored shortlisting of accredited universities and career-oriented degree programs worldwide.",
+      "University shortlisting, SOP & interview training, and IELTS guidance for smooth admissions.",
     fullDescription:
-      "Gain admission to top-ranked universities and colleges aligned with high-demand global industries. We handle course selection, entry requirement checks, and end-to-end application submissions.",
+      "Gain admission to leading global universities with structured support across course shortlisting, Statement of Purpose (SOP) review, university interview coaching, and friendly IELTS preparation.",
     highlights: [
       "Curated university & course shortlisting",
-      "Direct application tracking & follow-up",
-      "Conditional & unconditional offer support",
+      "SOP review & university interview training",
+      "IELTS preparation in a friendly atmosphere",
     ],
     image: "/service (4).jpg",
     imageAlt: "International university graduates celebrating with graduation caps",
@@ -70,16 +70,16 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     icon: GraduationCap,
   },
   {
-    id: "visa-immigration",
-    title: "Visa & Immigration",
+    id: "student-visa-guidance",
+    title: "Student Visa Guidance",
     shortDesc:
-      "Complete student visa filing, immigration documentation checks, and compliance support.",
+      "Complete student visa filing, financial document verification, and embassy interview prep.",
     fullDescription:
-      "Navigate complex visa regulations with zero guesswork. From financial documentation verification and visa portal filing to compliance checks and post-study immigration advice, we support every stage.",
+      "Navigate student visa rules with total clarity. From financial sponsor verification and Student Route, F-1, Study Permit, or Subclass 500 filings to mock embassy interviews, we handle every detail.",
     highlights: [
-      "Thorough visa document & fund review",
-      "Student visa & study permit filing",
-      "Mock visa interviews & compliance checks",
+      "Thorough visa document & financial check",
+      "Student Route, F-1 & Study Permit filing",
+      "Mock visa interviews & compliance support",
     ],
     image: "/service (3).jpg",
     imageAlt: "Passports and international boarding passes ready for visa travel",
@@ -88,37 +88,37 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     icon: ShieldCheck,
   },
   {
-    id: "sop-interview",
-    title: "SOP & Interview Prep",
+    id: "western-tourist-visitor-visas",
+    title: "Western Countries Tourist / Visitor Visas",
     shortDesc:
-      "Compelling Statements of Purpose, LOR structuring, and personalized interview coaching.",
+      "Itinerary guidance, travel history/tie-proof checklist, and Schengen/UK/US/Canada/Australia visitor visa support.",
     fullDescription:
-      "Stand out to admissions committees and visa officers alike. Our specialists help refine your Statement of Purpose (SOP), academic CV, Letters of Recommendation, and interview confidence.",
+      "Planning a holiday, family visit, or international trip? We provide complete Western Countries Tourist & Visitor Visa support — from realistic itinerary guidance and strong travel history / home-tie proof checklists to Schengen, UK, US, Canada, and Australia filings.",
     highlights: [
-      "Structured SOP & personal statement review",
-      "Academic CV & LOR formatting guidance",
-      "University & embassy mock interviews",
+      "Tailored itinerary guidance & cover letters",
+      "Travel history & home-tie proof checklist",
+      "Schengen, UK, US, Canada & Australia visitor visa support",
     ],
     image: "/service (6).jpg",
-    imageAlt: "Advisor conducting a personalized interview and counseling session",
+    imageAlt: "Visa advisor assisting a traveler with tourist and visitor visa documentation",
     accentColor: "#0043A7",
     hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
-    icon: FileText,
+    icon: PlaneTakeoff,
   },
   {
-    id: "pre-departure",
-    title: "Pre-Departure Support",
+    id: "travel-pre-departure",
+    title: "Travel & Pre-Departure",
     shortDesc:
-      "Practical travel readiness, document checklists, and pre-departure orientation briefings.",
+      "Flight & hotel itinerary planning, travel insurance guidance, and pre-departure checklists.",
     fullDescription:
-      "Before you board your flight, our team ensures every essential document, travel checklist, currency tip, and campus orientation step is ready so you depart with complete peace of mind.",
+      "Travel abroad smoothly whether you are flying for tourism or higher studies. We assist with travel itinerary structuring, flight & hotel booking guidance, travel insurance, and pre-departure readiness.",
     highlights: [
-      "Travel & document readiness checklist",
-      "Flight, insurance & packing guidance",
-      "Pre-departure orientation briefings",
+      "Flight, hotel & travel itinerary planning",
+      "Travel insurance & forex guidance",
+      "Complete pre-departure document checklist",
     ],
     image: "/service (1).jpg",
-    imageAlt: "Student traveler with backpack and laptop at an international terminal",
+    imageAlt: "Traveler with backpack and laptop at an international airport terminal",
     accentColor: "#F59E0B",
     hoverBgClass: "sm:hover:bg-[#0043A7] sm:hover:border-[#0043A7]",
     icon: BookOpenCheck,
@@ -127,13 +127,13 @@ const SERVICES_LIST: readonly ServiceItem[] = [
     id: "post-arrival",
     title: "Post Arrival Assistance",
     shortDesc:
-      "Airport pickup coordination, accommodation help, banking setup, and local settlement support.",
+      "Airport pickup coordination, accommodation help, banking setup, and on-ground travel support.",
     fullDescription:
-      "Our support continues after you land. We help you settle smoothly into your new country with airport reception guidance, student housing support, local SIM/banking setup, and university onboarding.",
+      "Our care continues once you land. We help international travelers and students settle comfortably with airport arrival guidance, accommodation support, local SIM/banking setup, and ongoing assistance.",
     highlights: [
       "Airport pickup & accommodation guidance",
       "Local bank account, SIM & transit setup",
-      "Ongoing settlement & campus check-in",
+      "Ongoing on-ground settlement support",
     ],
     image: "/post.jpg",
     imageAlt: "International arrivals walking together inside a modern airport terminal",
@@ -294,7 +294,7 @@ export function ServicesSection() {
                 What We Do
               </p>
               <h2 className="mt-1.5 text-2xl font-bold uppercase tracking-tight text-[#0B1E4A] sm:text-3xl">
-                Counseling &amp; Immigration Services
+                STUDY ABROAD, TOURIST VISAS &amp; TRAVEL SUPPORT
               </h2>
               <div className="mt-2.5 flex items-center gap-2" aria-hidden="true">
                 <span className="h-[2.5px] w-9 rounded-full bg-[#0043A7]" />

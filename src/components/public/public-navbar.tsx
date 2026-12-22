@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CountryFlag, STUDY_COUNTRIES } from "./country-flags";
-import { WhatsAppIcon } from "./whatsapp-icon";
 
 export const COURSE_FIELDS = [
   "Health and Medicine",
@@ -18,8 +17,6 @@ export const COURSE_FIELDS = [
   "Building and Architecture",
   "Media and Communication",
 ] as const;
-
-const WHATSAPP_URL = "https://wa.me/919946335007";
 
 export function PublicNavbar() {
   const pathname = usePathname();
@@ -64,7 +61,7 @@ export function PublicNavbar() {
       {
         rootMargin: "-25% 0px -55% 0px",
         threshold: [0.1, 0.25, 0.5],
-      }
+      },
     );
 
     for (const el of elements) {
@@ -86,7 +83,7 @@ export function PublicNavbar() {
 
   function handleNavClick(
     e: React.MouseEvent<HTMLAnchorElement>,
-    sectionId: string
+    sectionId: string,
   ) {
     setMobileOpen(false);
     setOpenDropdown(null);
@@ -109,7 +106,7 @@ export function PublicNavbar() {
       "group relative inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-bold tracking-tight transition-all duration-200",
       isActive
         ? "bg-[#EEF4FF] text-[#0043A7] shadow-2xs"
-        : "text-[#0F172A] hover:-translate-y-0.5 hover:bg-[#0043A7] hover:text-white hover:shadow-sm"
+        : "text-[#0F172A] hover:-translate-y-0.5 hover:bg-[#0043A7] hover:text-white hover:shadow-sm",
     );
 
   return (
@@ -124,15 +121,32 @@ export function PublicNavbar() {
             <Link
               href={isHomePage ? "#home" : "/#home"}
               onClick={(e) => handleNavClick(e, "home")}
-              className="inline-flex shrink-0 items-center rounded-full bg-[#0043A7] px-4 py-2 shadow-sm transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0043A7] focus-visible:ring-offset-2 sm:px-5 sm:py-2"
-              aria-label="WESA International Home"
+              className="inline-flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0043A7] focus-visible:ring-offset-2"
+              aria-label="WESA International — We Take You To The West"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/logo.png"
-                alt="WESA International Logo"
-                className="h-8 w-auto object-contain sm:h-9 lg:h-10"
-              />
+              <svg
+                viewBox="0 0 116 62"
+                className="h-7 w-auto shrink-0 sm:h-8"
+                aria-hidden="true"
+              >
+                <polygon
+                  points="0,0 24,0 44,28 44,62 20,62 0,34"
+                  fill="#003B99"
+                />
+                <polygon
+                  points="44,0 68,0 88,28 88,62 64,62 44,34"
+                  fill="#003B99"
+                />
+                <polygon points="88,0 116,0 88,28" fill="#003B99" />
+              </svg>
+              <div className="flex flex-col leading-none">
+                <span className="text-[20px] font-black tracking-tight text-[#003B99] sm:text-[23px]">
+                  wesa
+                </span>
+                <span className="mt-0.5 text-[7.5px] font-extrabold uppercase tracking-normal text-[#003B99] whitespace-nowrap sm:text-[8.5px]">
+                  WE TAKE YOU TO THE WEST
+                </span>
+              </div>
             </Link>
 
             <nav
@@ -157,23 +171,23 @@ export function PublicNavbar() {
                   type="button"
                   onClick={() =>
                     setOpenDropdown((prev) =>
-                      prev === "courses" ? null : "courses"
+                      prev === "courses" ? null : "courses",
                     )
                   }
                   aria-expanded={openDropdown === "courses"}
                   className={cn(
                     navLinkClass(
                       (isHomePage && activeId === "courses") ||
-                        openDropdown === "courses"
+                        openDropdown === "courses",
                     ),
-                    "gap-1 cursor-pointer"
+                    "gap-1 cursor-pointer",
                   )}
                 >
                   <span>Courses</span>
                   <ChevronDown
                     className={cn(
                       "h-3.5 w-3.5 transition-transform duration-200",
-                      openDropdown === "courses" && "rotate-180"
+                      openDropdown === "courses" && "rotate-180",
                     )}
                     aria-hidden="true"
                   />
@@ -222,23 +236,23 @@ export function PublicNavbar() {
                   type="button"
                   onClick={() =>
                     setOpenDropdown((prev) =>
-                      prev === "countries" ? null : "countries"
+                      prev === "countries" ? null : "countries",
                     )
                   }
                   aria-expanded={openDropdown === "countries"}
                   className={cn(
                     navLinkClass(
                       (isHomePage && activeId === "destinations") ||
-                        openDropdown === "countries"
+                        openDropdown === "countries",
                     ),
-                    "gap-1 cursor-pointer"
+                    "gap-1 cursor-pointer",
                   )}
                 >
                   <span>Countries</span>
                   <ChevronDown
                     className={cn(
                       "h-3.5 w-3.5 transition-transform duration-200",
-                      openDropdown === "countries" && "rotate-180"
+                      openDropdown === "countries" && "rotate-180",
                     )}
                     aria-hidden="true"
                   />
@@ -255,12 +269,14 @@ export function PublicNavbar() {
                     >
                       <div className="w-64 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-xl">
                         <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0043A7]">
-                          Study Destinations
+                          Study &amp; Tourist Destinations
                         </p>
                         {STUDY_COUNTRIES.map((country) => (
                           <Link
                             key={country.code}
-                            href={isHomePage ? "#destinations" : "/#destinations"}
+                            href={
+                              isHomePage ? "#destinations" : "/#destinations"
+                            }
                             onClick={(e) => handleNavClick(e, "destinations")}
                             className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-[#172033] transition-colors hover:bg-[#0043A7] hover:text-white"
                           >
@@ -309,27 +325,19 @@ export function PublicNavbar() {
             </nav>
           </div>
 
-          {/* Right: Quick Contact & Counseling CTA */}
+          {/* Right: Phone (+91) & Apply for Visa CTA */}
           <div className="hidden items-center gap-2 lg:flex">
             <a
               href="tel:+919946135007"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 text-xs font-bold whitespace-nowrap text-[#172033] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0043A7] hover:bg-[#EEF4FF] hover:text-[#0043A7]"
-              aria-label="Call 9946135007"
-              title="Call 9946135007"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 text-xs font-bold whitespace-nowrap text-[#172033] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0043A7] hover:bg-[#EEF4FF] hover:text-[#0043A7]"
+              aria-label="Call +91 9946135007"
+              title="Call +91 9946135007"
             >
-              <Phone className="h-3.5 w-3.5 text-[#0043A7]" aria-hidden="true" />
-              <span className="hidden xl:inline">9946135007</span>
-            </a>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp (9946335007)"
-              title="Chat on WhatsApp: 9946335007"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[#1EBE5D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
+              <Phone
+                className="h-3.5 w-3.5 text-[#0043A7]"
+                aria-hidden="true"
+              />
+              <span>+91 9946135007</span>
             </a>
 
             <Link
@@ -337,29 +345,23 @@ export function PublicNavbar() {
               onClick={(e) => handleNavClick(e, "contact")}
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0043A7] px-4 text-xs font-bold whitespace-nowrap text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#002B70] hover:shadow-md"
             >
-              <span>Free Counseling</span>
+              <span>Apply for Visa</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Mobile / Tablet Actions (Phone, WhatsApp, Hamburger) */}
+          {/* Mobile / Tablet Actions (Phone, Apply for Visa / Hamburger) */}
           <div className="flex items-center gap-1.5 lg:hidden">
             <a
               href="tel:+919946135007"
-              aria-label="Call 9946135007"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#172033] transition-colors hover:bg-slate-50"
+              aria-label="Call +91 9946135007"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 text-xs font-bold text-[#172033] transition-colors hover:bg-slate-50"
             >
-              <Phone className="h-4 w-4 text-[#0043A7]" aria-hidden="true" />
-            </a>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs transition-colors hover:bg-[#1EBE5D]"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
+              <Phone
+                className="h-3.5 w-3.5 text-[#0043A7]"
+                aria-hidden="true"
+              />
+              <span className="hidden sm:inline">+91 9946135007</span>
             </a>
 
             <button
@@ -402,7 +404,7 @@ export function PublicNavbar() {
                   "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors",
                   isHomePage && activeId === "home"
                     ? "bg-[#EEF4FF] text-[#0043A7]"
-                    : "text-[#0F172A] hover:bg-slate-50"
+                    : "text-[#0F172A] hover:bg-slate-50",
                 )}
               >
                 <span>Home</span>
@@ -419,7 +421,7 @@ export function PublicNavbar() {
                   <ChevronDown
                     className={cn(
                       "h-4 w-4 transition-transform",
-                      mobileCoursesOpen && "rotate-180"
+                      mobileCoursesOpen && "rotate-180",
                     )}
                     aria-hidden="true"
                   />
@@ -451,7 +453,7 @@ export function PublicNavbar() {
                   <ChevronDown
                     className={cn(
                       "h-4 w-4 transition-transform",
-                      mobileCountriesOpen && "rotate-180"
+                      mobileCountriesOpen && "rotate-180",
                     )}
                     aria-hidden="true"
                   />
@@ -483,7 +485,7 @@ export function PublicNavbar() {
                   "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors",
                   isHomePage && activeId === "services"
                     ? "bg-[#EEF4FF] text-[#0043A7]"
-                    : "text-[#0F172A] hover:bg-slate-50"
+                    : "text-[#0F172A] hover:bg-slate-50",
                 )}
               >
                 <span>Services</span>
@@ -496,7 +498,7 @@ export function PublicNavbar() {
                   "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors",
                   isHomePage && activeId === "about"
                     ? "bg-[#EEF4FF] text-[#0043A7]"
-                    : "text-[#0F172A] hover:bg-slate-50"
+                    : "text-[#0F172A] hover:bg-slate-50",
                 )}
               >
                 <span>About</span>
@@ -509,7 +511,7 @@ export function PublicNavbar() {
                   "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors",
                   isHomePage && activeId === "contact"
                     ? "bg-[#EEF4FF] text-[#0043A7]"
-                    : "text-[#0F172A] hover:bg-slate-50"
+                    : "text-[#0F172A] hover:bg-slate-50",
                 )}
               >
                 <span>Contact</span>
@@ -518,23 +520,22 @@ export function PublicNavbar() {
               <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#E2E8F0] pt-3">
                 <a
                   href="tel:+919946135007"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3 text-xs font-bold text-[#172033] transition-colors hover:bg-slate-50"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 text-xs font-bold text-[#172033] transition-colors hover:bg-slate-50"
                 >
                   <Phone
                     className="h-3.5 w-3.5 text-[#0043A7]"
                     aria-hidden="true"
                   />
-                  <span>9946135007</span>
+                  <span>+91 9946135007</span>
                 </a>
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#25D366] px-3 text-xs font-bold text-white transition-colors hover:bg-[#1EBE5D]"
+                <Link
+                  href={isHomePage ? "#contact" : "/#contact"}
+                  onClick={(e) => handleNavClick(e, "contact")}
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#0043A7] px-3 text-xs font-bold text-white transition-colors hover:bg-[#002B70]"
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
+                  <span>Apply for Visa</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </motion.nav>

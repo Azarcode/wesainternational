@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { PublicEnquiryForm } from "@/components/enquiries/public-enquiry-form";
 
 export const metadata: Metadata = {
-  title: "Submit Enquiry",
+  title: "Apply for Study or Tourist Visa",
+  description:
+    "Submit your enquiry to WESA International for Study Abroad counseling, university admissions, or Western Tourist & Visit Visa support.",
 };
 
 export default function EnquiryPage() {
