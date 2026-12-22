@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  Check,
-  Copy,
-  Mail,
-  MapPin,
-  Navigation,
-  Phone,
-} from "lucide-react";
+import { Check, Copy, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { InstagramIcon } from "./instagram-icon";
 import { WhatsAppIcon } from "./whatsapp-icon";
@@ -50,25 +43,23 @@ export function PublicFooter() {
       <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         <div className="grid gap-8 md:grid-cols-12">
           {/* Brand */}
-          <div className="space-y-4 md:col-span-5">
+          <div className="space-y-4 rounded-2xl bg-white p-6 md:col-span-5">
             <Link href="/#home" className="inline-block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logo.png"
+                src="/logo3.jpg"
                 alt="WESA International Logo"
                 className="h-10 w-auto object-contain"
               />
             </Link>
-            <p className="max-w-md text-sm leading-relaxed text-blue-100">
+            <p className="max-w-md text-sm leading-relaxed text-slate-600">
               WESA International offers 7+ years of experience in study abroad
               counseling, university admissions, and tourist/visitor visa
               assistance across the UK, USA, Canada, Australia, New Zealand,
               Ireland, and Europe.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white">
-              <span>
-               Study Abroad, Tourist Visas & Global Travel
-              </span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#EEF4FF] px-3.5 py-1.5 text-xs font-bold text-[#0043A7]">
+              <span>Study Abroad, Tourist Visas &amp; Global Travel</span>
             </div>
           </div>
 
@@ -102,7 +93,10 @@ export function PublicFooter() {
                   href="tel:+919946135007"
                   className="inline-flex items-center gap-2.5 text-blue-100 transition-colors hover:text-white"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                  <Phone
+                    className="h-4 w-4 shrink-0 text-white"
+                    aria-hidden="true"
+                  />
                   <span>+91 9946135007</span>
                 </a>
               </li>
@@ -125,7 +119,10 @@ export function PublicFooter() {
                   href="mailto:junu@wesainternational.com"
                   className="inline-flex items-center gap-2.5 break-all text-blue-100 transition-colors hover:text-white"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                  <Mail
+                    className="h-4 w-4 shrink-0 text-white"
+                    aria-hidden="true"
+                  />
                   <span>junu@wesainternational.com</span>
                 </a>
               </li>
@@ -175,7 +172,10 @@ export function PublicFooter() {
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#78DCF8]" aria-hidden="true" />
+                      <Check
+                        className="h-3.5 w-3.5 text-[#78DCF8]"
+                        aria-hidden="true"
+                      />
                       <span>Copied</span>
                     </>
                   ) : (
