@@ -111,7 +111,7 @@ export function AdminSidebar({
             title="WESA Admin Dashboard"
           >
             <img
-              src="/logo.png"
+              src="/logo3.jpg"
               alt="WESA Logo"
               className={cn(
                 "w-auto object-contain bg-transparent mix-blend-screen transition-all",
