@@ -99,7 +99,7 @@ export function ContactSection() {
                   </a>
 
                   <a
-                    href="mailto:junu@wesainternational.com"
+                    href="mailto:connect@wesainternational.com"
                     className="group flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
                   >
                     <div className="flex min-w-0 items-center gap-3.5">
@@ -111,7 +111,7 @@ export function ContactSection() {
                           Email
                         </p>
                         <p className="mt-0.5 break-all text-sm font-bold text-white">
-                          junu@wesainternational.com
+                          connect@wesainternational.com
                         </p>
                       </div>
                     </div>

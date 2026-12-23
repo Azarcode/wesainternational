@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { FloatingWhatsApp } from "@/components/public/floating-whatsapp";
 import { PublicFooter } from "@/components/public/public-footer";
 import { PublicNavbar } from "@/components/public/public-navbar";
+import { WesaChatbot } from "@/components/public/wesa-chatbot";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,6 +20,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
       <PublicFooter />
       <FloatingWhatsApp />
+      <WesaChatbot />
     </div>
   );
 }

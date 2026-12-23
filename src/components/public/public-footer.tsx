@@ -116,14 +116,14 @@ export function PublicFooter() {
               </li>
               <li>
                 <a
-                  href="mailto:junu@wesainternational.com"
+                  href="mailto:connect@wesainternational.com"
                   className="inline-flex items-center gap-2.5 break-all text-blue-100 transition-colors hover:text-white"
                 >
                   <Mail
                     className="h-4 w-4 shrink-0 text-white"
                     aria-hidden="true"
                   />
-                  <span>junu@wesainternational.com</span>
+                  <span>connect@wesainternational.com</span>
                 </a>
               </li>
               <li>

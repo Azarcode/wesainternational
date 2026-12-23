@@ -13,7 +13,7 @@ export function FloatingWhatsApp() {
       initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7, y: 18 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.45, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed right-5 bottom-5 z-50 sm:right-6 sm:bottom-6"
+      className="fixed right-5 bottom-21 z-40 sm:right-6 sm:bottom-23"
     >
       <div className="group relative flex items-center">
         {/* Desktop Hover Tooltip */}

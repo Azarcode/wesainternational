@@ -15,6 +15,11 @@ export interface R2Config {
   publicUrl?: string;
 }
 
+export interface OpenRouterConfig {
+  apiKey: string;
+  model: string;
+}
+
 function getRequiredEnv(name: string): string {
   const value = process.env[name]?.trim();
   if (!value) {
@@ -61,5 +66,12 @@ export function getR2Config(): R2Config {
     endpoint:
       explicitEndpoint || `https://${accountId}.r2.cloudflarestorage.com`,
     publicUrl: publicUrl ? publicUrl.replace(/\/+$/, "") : undefined,
+  };
+}
+
+export function getOpenRouterConfig(): OpenRouterConfig {
+  return {
+    apiKey: getRequiredEnv("OPENROUTER_API_KEY"),
+    model: process.env.OPENROUTER_MODEL?.trim() || "openai/gpt-4o-mini",
   };
 }
